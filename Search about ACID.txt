@@ -1,0 +1,82 @@
+Search about ACID:
+Q1: What does ACID stand for in databases?
+A: ACID stands for Atomicity, Consistency, Isolation, and Durability. These properties ensure that database transactions are processed reliably.
+
+-------------------------------------------------------------------------------
+
+Q2: Why is ACID important in e-commerce systems?
+A: Because in e-commerce, thousands of transactions (orders, payments, stock updates) happen daily. ACID guarantees data reliability so that no customer or seller faces errors like missing payments or duplicate orders.
+
+-------------------------------------------------------------------------------
+
+Q3: What is Atomicity?
+A: Atomicity means a transaction is "all or nothing". If one part of the transaction fails, the whole transaction is canceled.  
+Example (E-commerce): When a customer pays for an item, both "reduce stock" and "record payment" must succeed. If payment fails, stock must not decrease.
+
+---------------------------------------------------------------------------------
+
+Q4: What is Consistency?
+A: Consistency ensures that after any transaction, the database remains in a valid state and respects all rules.  
+Example (E-commerce): If stock cannot go below zero, the database will not allow selling more items than are available.
+
+---------------------------------------------------------------------------------
+Q5: What is Isolation?
+A: Isolation means transactions run independently, without interfering with each other.  
+Example (E-commerce): Two customers trying to buy the same last item at the same time will be handled one after another, not causing errors.
+
+---------------------------------------------------------------------------------
+
+Q6: What is Durability?
+A: Durability means once a transaction is committed, it is permanently saved in the database, even after a crash.  
+Example (E-commerce): If a customer completes payment and the system crashes, the order and payment record remain saved.
+
+-------------------------------------------------------------------------------
+
+Q7: Do all databases follow ACID?
+A: Relational databases like MySQL, PostgreSQL, and Oracle are ACID-compliant. Some NoSQL databases may relax ACID rules to gain speed and scalability.
+
+-------------------------------------------------------------------------------
+
+Q8: What happens if ACID rules are not followed in e-commerce?
+A: - Customers may be charged without receiving products.  
+- Stock counts may become incorrect.  
+- Duplicate or lost orders may occur.  
+- This leads to financial loss and loss of customer trust.
+
+-------------------------------------------------------------------------------
+
+Q9: How does ACID improve customer trust in e-commerce?
+A: ACID ensures that orders, payments, and inventory updates are accurate and reliable. This makes customers confident that their money and purchases are handled safely.
+
+---------------------------------------------------------------------------------
+
+Q10: What is the difference between ACID and BASE properties?
+A: ACID ensures strong reliability and accuracy, while BASE (Basically Available, Soft state, Eventually consistent) focuses on flexibility and speed, often used in NoSQL systems.  
+Example: E-commerce payment systems must use ACID, while product recommendations can use BASE.
+
+---------------------------------------------------------------------------------
+
+Q11: Can NoSQL databases support ACID?
+A: Some modern NoSQL databases (like MongoDB and Cassandra) provide limited or optional ACID features, but usually they trade strict ACID for higher scalability.
+
+---------------------------------------------------------------------------------
+
+Q12: What are some real-world examples of ACID in action?
+A: - Amazon ensuring that payment is always linked with order creation.  
+- PayPal ensuring that a money transfer either completes fully or not at all.  
+- eBay preventing two buyers from purchasing the same unique item.
+
+-------------------------------------------------------------------------------
+
+Q13: What challenges do developers face when ensuring ACID in large-scale systems?
+A: - Performance may decrease due to strict isolation.  
+- Complex systems need advanced transaction management.  
+- Maintaining durability in distributed systems is costly.
+
+-------------------------------------------------------------------------------
+
+Q14: Which e-commerce operations most critically depend on ACID?
+A: - Payment processing (must always be accurate).  
+- Stock management (prevent overselling).  
+- Order confirmation (ensure no duplicates).  
+- Refunds and cancellations (must reverse all related operations).
